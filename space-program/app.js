@@ -1,7 +1,7 @@
 "use strict";
 const $ = id => document.getElementById(id);
 const canvas = $("canvas"), ctx = canvas.getContext("2d");
-const palette = [["#cde4db","#518273"],["#efdcd1","#ac7e67"],["#eee6c7","#9a8548"],["#dfe4ef","#697b9f"],["#e8dced","#8d6f98"]];
+const palette = [["#dcd9d3","#5f5a54"],["#e8d3c8","#9a5f47"],["#ebe1c6","#8d7a45"],["#d2dadf","#566c7a"],["#dfd6de","#79667a"]];
 const defaults = {width:7,grid:1,major:5,showGrid:true,snap:true,objectSnap:true,ortho:true,planMode:false,wallThickness:.2,planFill:true,planLabels:true,planShared:true,planBackground:false};
 const uid = () => Array.from(crypto.getRandomValues(new Uint32Array(2)), n => n.toString(36)).join("-");
 const format = n => n.toLocaleString("ko-KR",{maximumFractionDigits:2});
@@ -226,9 +226,9 @@ function paintFloorPlan(context,v) {
     vertices.forEach((point,i)=>{const p=screen(point,v);if(i)context.lineTo(p.x,p.y);else context.moveTo(p.x,p.y);});
     context.closePath();
   }
-  if(project.settings.planFill){context.fillStyle='#424b47';context.fill('evenodd');}
-  context.strokeStyle='#1f2924';context.lineWidth=1;context.stroke();
-  for(const symbol of plan.symbols){path(context,symbol.points,v,false);context.strokeStyle=symbol.layer==='WINDOW'?'#466c7b':'#293d32';context.stroke();}
+  if(project.settings.planFill){context.fillStyle='#151515';context.fill('evenodd');}
+  context.strokeStyle='#151515';context.lineWidth=1;context.stroke();
+  for(const symbol of plan.symbols){path(context,symbol.points,v,false);context.strokeStyle=symbol.layer==='WINDOW'?'#466c7b':'#151515';context.stroke();}
   context.restore();
   $('floorPlanStatus').textContent='벽 두께 '+format(plan.thickness*1000)+'mm · 공간 '+plan.roomCount+'개 · 개구부 '+plan.openingCount+'개'+
     (plan.warnings.length?' · '+plan.warnings.join(' / '):'');
@@ -239,12 +239,12 @@ function floorPlanCad(reference) {
     ...plan.symbols.map(symbol=>({outline:symbol.points.map(reference),symbols:[],closed:false,layer:symbol.layer}))];
 }
 function render(context,w,h,v,interactive) {
-  context.fillStyle=project.settings.planMode?"#fff":"#f5f8f4";context.fillRect(0,0,w,h);
+  context.fillStyle=project.settings.planMode?"#fff":"#f7f6f4";context.fillRect(0,0,w,h);
   const planMode=project.settings.planMode;
   if(!planMode||project.settings.planBackground)siteWorkspace.paintBackground(context,v);
   const {grid,major,showGrid}=project.settings;
   if(showGrid&&!planMode) {
-    for(const [step,tone] of [[grid,"#e1e9e2"],[grid*major,"#c5d4cb"]]) {
+    for(const [step,tone] of [[grid,"#e7e6e3"],[grid*major,"#d0cec9"]]) {
       const dx=step*v.s;
       if(dx<(project.site&&!project.site.hidden?12:4)) continue;
       context.beginPath();context.strokeStyle=tone;context.lineWidth=1;
@@ -256,19 +256,19 @@ function render(context,w,h,v,interactive) {
   const ordered = [...project.objects].sort((a,b)=>Number(a.type==="room")-Number(b.type==="room"));
   for(const obj of ordered) {
     const isRoom = obj.type==="room", item=isRoom?room(obj.ref):null;
-    const [fill,line] = isRoom ? color(item) : ["#e0eaddc4","#65836a"];
+    const [fill,line] = isRoom ? color(item) : ["#f7f6f4c4","#6f6a64"];
     const b=bounds(obj), p=screen(b,v), w=(b.r-b.x)*v.s, h=(b.b-b.y)*v.s;
     path(context,objectVertices(obj),v,true);
     const active=interactive && selection.has(obj.id);
-    context.fillStyle=planMode?"#fff":fill;context.fill();context.strokeStyle=active?"#155849":line;context.lineWidth=active?2:1;if(!planMode||active)context.stroke();
+    context.fillStyle=planMode?"#fff":fill;context.fill();context.strokeStyle=active?"#151515":line;context.lineWidth=active?2:1;if(!planMode||active)context.stroke();
     if(interactive && (!planMode||project.settings.planLabels) && w>32 && h>20) {
       context.save();context.clip();
-      context.fillStyle="#223f36";context.textAlign="center";context.textBaseline="middle";
+      context.fillStyle="#373533";context.textAlign="center";context.textBaseline="middle";
       const x=p.x+w/2,y=p.y+h/2, details=h>39;
-      context.font="bold "+Math.min(14,Math.max(10,v.s))+"px sans-serif";
+      context.font="bold "+Math.min(14,Math.max(10,v.s))+"px 'Gothic A1','Malgun Gothic',sans-serif";
       context.fillText(item?.name||"공용면적",x,y-(details?8:0),w-7);
       if(details) {
-        context.font="11px sans-serif";context.fillText(areaText(area(obj)),x,y+6,w-7);
+        context.font="11px 'Gothic A1','Malgun Gothic',sans-serif";context.fillText(areaText(area(obj)),x,y+6,w-7);
         if(isRoom && h>60) context.fillText(format(obj.w)+" × "+format(obj.h)+" m",x,y+20,w-7);
       }
       context.restore();
@@ -290,9 +290,9 @@ function render(context,w,h,v,interactive) {
     if(drawing==="room" && preview) {
       const box=marqueeBounds(screen(points[0],v),screen(preview,v));
       context.beginPath();context.rect(box.x,box.y,box.r-box.x,box.b-box.y);
-      context.fillStyle="#25856b24";context.fill();
+      context.fillStyle="#15151518";context.fill();
     } else path(context,preview?[...points,preview]:points,v,false);
-    context.strokeStyle="#225d51";context.lineWidth=2;context.setLineDash([5,4]);context.stroke();context.setLineDash([]);
+    context.strokeStyle="#151515";context.lineWidth=2;context.setLineDash([5,4]);context.stroke();context.setLineDash([]);
     for(const point of points) {
       const p=screen(point,v);context.beginPath();context.arc(p.x,p.y,4,0,Math.PI*2);
       context.fillStyle="#fff";context.fill();context.stroke();
@@ -315,7 +315,7 @@ new ResizeObserver(() => {
   const first=!width;
   width=canvas.clientWidth;height=canvas.clientHeight;ratio=devicePixelRatio||1;
   canvas.width=Math.round(width*ratio);canvas.height=Math.round(height*ratio);
-  if(first) fit();else paint();
+  if(first) {if(project.site?.boundary)siteWorkspace.fitSite();else fit();}else paint();
 }).observe(canvas);
 function zoom(factor,p={x:width/2,y:height/2}) {
   const base=world(p);
@@ -484,7 +484,7 @@ function intersectsMarquee(obj,box) {
 function drawMarquee(context) {
   if(!drag?.select || !drag.moved)return;
   const b=marqueeBounds(drag.p,drag.end);
-  context.save();context.fillStyle="#25856b24";context.strokeStyle="#25856b";
+  context.save();context.fillStyle="#15151518";context.strokeStyle="#6a6560";
   context.fillRect(b.x,b.y,b.r-b.x,b.b-b.y);
   context.setLineDash([4,3]);context.strokeRect(b.x,b.y,b.r-b.x,b.b-b.y);context.restore();
 }
@@ -749,7 +749,7 @@ function load(next) {
     const input=$(key);
     if(typeof value==="boolean") input.checked=value;else input.value=value*(key==="wallThickness"?1000:1);
   }
-  if(width) fit();
+  if(width) {if(project.site?.boundary)siteWorkspace.fitSite();else fit();}
   renderCatalog();renderDetails();paint();
 }
 function download(name,content,type) {
@@ -797,11 +797,11 @@ function exportLabels(context,view,minFont) {
     const maximum=Math.min(minFont*2,Math.floor(height/2.3),Math.floor(width));
     let label;
     for(let size=maximum;size>=minFont;size-=2) {
-      context.font="bold "+size+"px sans-serif";
+      context.font="bold "+size+"px 'Gothic A1','Malgun Gothic',sans-serif";
       const lines=wrapExportText(context,title,width);
       if(lines.length>2 || lines.some(line=>context.measureText(line).width>width))continue;
       const detailSize=Math.max(minFont,Math.round(size*.78));
-      context.font=detailSize+"px sans-serif";
+      context.font=detailSize+"px 'Gothic A1','Malgun Gothic',sans-serif";
       const lineHeight=size*1.2, detailHeight=detailSize*1.2;
       const showDimensions=dimensions && context.measureText(dimensions).width<=width &&
         lines.length*lineHeight+2*detailHeight<=height;
@@ -833,15 +833,15 @@ function paintExportLabels(context,labels,minFont) {
   for(const label of labels) {
     const {x,y,number,lines,size,detailSize,lineHeight,top,info,dimensions}=label;
     if(number) {
-      context.font="bold "+minFont+"px sans-serif";
+      context.font="bold "+minFont+"px 'Gothic A1','Malgun Gothic',sans-serif";
       const tw=context.measureText(String(number)).width;
       context.fillStyle="#fff";context.fillRect(x-tw/2-5,y-minFont*.64,tw+10,minFont*1.28);
-      context.strokeStyle="#245c50";context.strokeRect(x-tw/2-5,y-minFont*.64,tw+10,minFont*1.28);
-      context.fillStyle="#18382f";context.fillText(String(number),x,y);
+      context.strokeStyle="#151515";context.strokeRect(x-tw/2-5,y-minFont*.64,tw+10,minFont*1.28);
+      context.fillStyle="#151515";context.fillText(String(number),x,y);
     } else {
-      context.fillStyle="#18382f";context.font="bold "+size+"px sans-serif";
+      context.fillStyle="#151515";context.font="bold "+size+"px 'Gothic A1','Malgun Gothic',sans-serif";
       lines.forEach((line,index)=>context.fillText(line,x,top+(index+.5)*lineHeight));
-      context.font=detailSize+"px sans-serif";
+      context.font=detailSize+"px 'Gothic A1','Malgun Gothic',sans-serif";
       const detailY=top+lines.length*lineHeight+detailSize*.6;
       context.fillText(info,x,detailY);
       if(dimensions)context.fillText(dimensions,x,detailY+detailSize*1.2);
@@ -859,7 +859,7 @@ $("png").onclick=()=>{
   const inset=24,columns=Math.max(1,Math.floor((planWidth-inset*2)/(minFont*12)));
   const columnWidth=(planWidth-inset*2)/columns,gap=16,lineHeight=minFont*1.35;
   const legendRows=[];
-  context.font=minFont+"px sans-serif";
+  context.font=minFont+"px 'Gothic A1','Malgun Gothic',sans-serif";
   for(let i=0;i<legend.length;i+=columns) {
     const cells=legend.slice(i,i+columns).map(text=>wrapExportText(context,text,columnWidth-gap));
     legendRows.push({cells,height:Math.max(...cells.map(lines=>lines.length))*lineHeight+8});
@@ -871,9 +871,9 @@ $("png").onclick=()=>{
   paintExportLabels(context,labels,minFont);
   if(legend.length) {
     context.fillStyle="#fff";context.fillRect(0,planHeight,image.width,image.height-planHeight);
-    context.fillStyle="#18382f";context.textAlign="left";context.textBaseline="top";
-    context.font="bold "+minFont+"px sans-serif";context.fillText("공간 범례",inset,planHeight+inset);
-    context.font=minFont+"px sans-serif";
+    context.fillStyle="#151515";context.textAlign="left";context.textBaseline="top";
+    context.font="bold "+minFont+"px 'Gothic A1','Malgun Gothic',sans-serif";context.fillText("공간 범례",inset,planHeight+inset);
+    context.font=minFont+"px 'Gothic A1','Malgun Gothic',sans-serif";
     let y=planHeight+inset+lineHeight;
     for(const row of legendRows) {
       row.cells.forEach((lines,col)=>lines.forEach((line,i)=>context.fillText(line,inset+col*columnWidth,y+i*lineHeight)));
@@ -882,8 +882,8 @@ $("png").onclick=()=>{
   }
   if(footer) {
     context.fillStyle="#fff";context.fillRect(0,image.height-footer,image.width,footer);
-    context.font=Math.min(18,minFont)+"px sans-serif";context.textAlign="left";context.textBaseline="middle";
-    context.fillStyle="#344a41";context.fillText(siteWorkspace.credit,12,image.height-footer/2,image.width-24);
+    context.font=Math.min(18,minFont)+"px 'Gothic A1','Malgun Gothic',sans-serif";context.textAlign="left";context.textBaseline="middle";
+    context.fillStyle="#45423f";context.fillText(siteWorkspace.credit,12,image.height-footer/2,image.width-24);
   }
   image.toBlob(blob=>{if(blob)download(nameFor("png"),blob);else message("PNG를 생성할 수 없습니다.");});
 };
@@ -1424,7 +1424,7 @@ function drawRotationGuide(context,v) {
   context.beginPath();context.moveTo(a.x,a.y);context.lineTo(pixel.x,pixel.y);context.stroke();
   context.setLineDash([]);context.fillStyle="#167e92";
   context.beginPath();context.arc(a.x,a.y,3,0,Math.PI*2);context.fill();
-  context.font="bold 12px sans-serif";
+  context.font="bold 12px 'Gothic A1','Malgun Gothic',sans-serif";
   const w=context.measureText(caption).width+14;
   const x=Math.max(4,Math.min(width-w-4,pixel.x+14)),y=Math.max(4,Math.min(height-25,pixel.y-23));
   context.fillStyle="#f9ffff";context.fillRect(x,y,w,21);
@@ -1458,7 +1458,7 @@ function drawRoomHandles(context) {
   const [rotate]=handles, b=rotate.box, p=screen(b);
   const bottom=screen({x:b.x,y:b.b}).y;
   context.save();
-  context.strokeStyle="#155849";context.lineWidth=1.5;
+  context.strokeStyle="#151515";context.lineWidth=1.5;
   context.beginPath();context.moveTo(rotate.x,rotate.y<p.y?p.y:bottom);context.lineTo(rotate.x,rotate.y);
   context.stroke();
   for(const handle of handles) {
@@ -1468,8 +1468,8 @@ function drawRoomHandles(context) {
     else context.rect(x-5,y-5,10,10);
     context.fill();context.stroke();
     if(kind==="rotate") {
-      context.textAlign="center";context.textBaseline="middle";context.font="bold 15px sans-serif";
-      context.fillStyle="#155849";context.fillText("↻",x,y+.5);
+      context.textAlign="center";context.textBaseline="middle";context.font="bold 15px 'Gothic A1','Malgun Gothic',sans-serif";
+      context.fillStyle="#151515";context.fillText("↻",x,y+.5);
     }
   }
   context.restore();
@@ -1622,7 +1622,7 @@ function snapAngledSegments(sources,targets,reach) {
 function drawSnapGuides(context,v,w,h) {
   const guides=drag?.guides||drawingGuides;
   if(!guides.length)return;
-  context.save();context.strokeStyle="#318069";context.lineWidth=1;context.setLineDash([5,4]);
+  context.save();context.strokeStyle="#6b6660";context.lineWidth=1;context.setLineDash([5,4]);
   for(const guide of guides) {
     if(guide.a&&guide.b) {path(context,[guide.a,guide.b],v,false);context.stroke();continue;}
     const x=guide.line*v.s+v.x,y=guide.line*v.s+v.y;
@@ -1703,7 +1703,7 @@ function paintOpening(context,v,obj,mark,preview=false) {
     const weight=Math.min(5,Math.max(1.6,v.s*.075));
     if(preview) {
       context.globalAlpha=.75;
-      if(openingMode==="resize") stroke(edge,"#66a58b",weight*4);
+      if(openingMode==="resize") stroke(edge,"#938f89",weight*4);
     }
     stroke(edge,"#fdfefb",weight*2.1);
     for(const line of lines) stroke(line,mark.kind==="door"?"#92532e":"#236789",weight);

@@ -1,0 +1,34 @@
+/* 아키펭귄 화면 규칙(공간 프로그램). 공통 토큰은 홈페이지/공통/brand.css */
+:root { font-family: var(--body); color: var(--ink); background: var(--paper); --accent: var(--ink); --muted: var(--stone); --line: #d3d0cb; }
+body { word-break: keep-all; }
+button { border-color: #b9b5ae; background: transparent; }
+button:hover:not(:disabled) { background: var(--paper-2); border-color: var(--ink); }
+button.primary:hover, button.active:hover, button.primary:hover:not(:disabled), button.active:hover:not(:disabled) { background: #3a3733; border-color: #3a3733; }
+input:focus-visible, button:focus-visible, summary:focus-visible { outline-color: var(--ink); }
+header { background: var(--paper); border-bottom: 1px solid var(--ink); padding: 14px clamp(14px, 2.4vw, 32px); }
+.project input { background: transparent; font-size: 20px; font-weight: 800; letter-spacing: -.03em; padding: 0; }
+.project input:hover, .project input:focus { border-bottom-color: var(--ink); }
+.project small { padding: 0; }
+.site-open { border-color: var(--ink); color: var(--ink); }
+.library, .inspector { background: var(--sheet); }
+.library { border-right-color: var(--ink); } .inspector { border-left-color: var(--ink); }
+.library h1, .inspector h2, .library h2 { font-weight: 800; letter-spacing: -.02em; }
+.category { background: transparent; border: 0; border-top: 1px solid var(--ink); padding: 10px 0 4px; }
+.card { background: #fff; border-left-width: 4px; }
+.addType { background: transparent; border-style: dashed; border-color: var(--stone); }
+.toolbar { background: var(--paper); padding: 8px 12px; }
+.board { background: #f1f0ed; }
+.areas, .zoom, .siteBadge { background: var(--sheet); border-color: var(--ink); }
+.siteBadge { color: var(--stone); }
+.siteBadge[data-boundary] strong { color: var(--brick); }
+.siteTabs button[aria-pressed=true] { background: var(--ink); color: #fff; border-color: var(--ink); }
+dialog { background: var(--sheet); border-color: var(--ink); } dialog::backdrop { background: #151515a6; }
+.siteHeader h2, .basisHead h2 { font-size: 22px; font-weight: 800; letter-spacing: -.03em; }
+.basisHead, .basisActions { background: var(--sheet); }
+.parcelDashboard { border-color: var(--ink); } .parcelDashboard strong { font-weight: 800; letter-spacing: -.02em; }
+.publicNote { flex: none; padding: 7px clamp(14px, 2.4vw, 32px); font-size: 11px; line-height: 1.5; color: var(--stone); background: var(--paper); border-top: 1px solid var(--line); }
+.publicNote a { color: inherit; }
+a { color: var(--ink); text-underline-offset: 3px; }
+.card .cardText { flex: 1 0 100%; } .card .stock { margin-left: 0; margin-right: auto; color: var(--stone); }
+.toolbar button { padding-inline: 9px; }
+@media (max-width: 750px) { .siteBadge { bottom: 60px; left: 12px; right: 12px; max-width: none; } }

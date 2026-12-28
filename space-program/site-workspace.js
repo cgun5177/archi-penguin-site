@@ -2,8 +2,8 @@
 const siteWorkspace=(()=>{
   const credit="© OpenStreetMap contributors · OpenMapTiles · OpenFreeMap";
   const mapStyles={
-    "공원·녹지":["#e8efe2","#c5d2bf"],"하천·수면":["#deebef","#a9c5ce"],
-    "건물 윤곽":["#dedfd8","#a7ada3"]
+    "공원·녹지":["#e4e5dc","#c6c8bb"],"하천·수면":["#deebef","#a9c5ce"],
+    "건물 윤곽":["#e0deda","#ada9a3"]
   };
   const boundaryColor="#a83720";
   let draftDwg, mapChoice, request, cachedSite, cachePaths, lastLayersSite;
@@ -267,7 +267,7 @@ const siteWorkspace=(()=>{
     if(site.frame) {
       const frame=pathFor(site.frame,true);
       context.clip(frame);
-      context.fillStyle="#eff3ea";context.fill(frame);
+      context.fillStyle="#f2f1ee";context.fill(frame);
     }
     const visible=groups(site), hidden=new Set(site.hiddenLayers);
     const order=site.kind==="map"?["공원·녹지","하천·수면","도로","건물 윤곽"]:[...visible.keys()];
@@ -280,19 +280,19 @@ const siteWorkspace=(()=>{
         paintRoads(context,data,v.s);
         continue;
       }
-      const [fill,stroke]=mapStyles[key]||[null,"#738681"];
+      const [fill,stroke]=mapStyles[key]||[null,"#84807a"];
       if(fill&&site.kind==="map"){context.fillStyle=fill;context.fill(data.fill);}
       context.strokeStyle=stroke;context.stroke(data.edges);
     }
     if(site.kind==="map"&&!site.boundary) {
       context.beginPath();context.arc(0,0,4/v.s,0,Math.PI*2);
-      context.fillStyle="#9c5e39";context.fill();context.strokeStyle="#fff";context.stroke();
+      context.fillStyle="#a83720";context.fill();context.strokeStyle="#fff";context.stroke();
     }
     context.restore();
     if(site.boundary) {
       context.save();
       path(context,site.boundary,v,true);
-      context.fillStyle="rgba(203,93,59,.13)";
+      context.fillStyle="rgba(168,55,32,.10)";
       context.fill();
       context.restore();
     }
@@ -300,9 +300,9 @@ const siteWorkspace=(()=>{
   function paintRoads(context,data,scale) {
     context.save();
     context.lineCap="round";
-    context.fillStyle="#fcfaf2";context.fill(data.fill);
-    context.strokeStyle="#87928b";context.stroke(data.edges);
-    for(const [color,casing] of [["#87928b",true],["#fcfaf2",false]]) {
+    context.fillStyle="#fbfaf8";context.fill(data.fill);
+    context.strokeStyle="#928e88";context.stroke(data.edges);
+    for(const [color,casing] of [["#928e88",true],["#fbfaf8",false]]) {
       context.strokeStyle=color;
       for(const [metres,shape] of data.roads) {
         const surface=Math.max(metres<3?1.4:3,metres*scale);
@@ -392,11 +392,11 @@ const siteWorkspace=(()=>{
       const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');
       const pts=insight.boundary,xs=pts.map(p=>p.x),ys=pts.map(p=>p.y),minX=Math.min(...xs)-15,minY=Math.min(...ys)-15,w=Math.max(...xs)-minX+15,h=Math.max(...ys)-minY+15;
       svg.setAttribute('viewBox',`${minX} ${minY} ${w} ${h}`);svg.setAttribute('role','img');svg.setAttribute('aria-label','필지 경계와 도로 인접 추정 변');
-      const polygon=document.createElementNS(ns,'polygon');polygon.setAttribute('points',pts.map(p=>p.x+','+p.y).join(' '));polygon.setAttribute('fill','#edf4ed');polygon.setAttribute('stroke','#476d53');polygon.setAttribute('stroke-width','0.7');svg.append(polygon);
-      for(const edge of insight.frontages||[]){const line=document.createElementNS(ns,'line');for(const [k,v] of Object.entries({x1:edge.a.x,y1:edge.a.y,x2:edge.b.x,y2:edge.b.y,stroke:'#df7940','stroke-width':1.5}))line.setAttribute(k,v);svg.append(line);const label=document.createElementNS(ns,'text');label.setAttribute('x',(edge.a.x+edge.b.x)/2);label.setAttribute('y',(edge.a.y+edge.b.y)/2-2);label.setAttribute('font-size','3');label.textContent='변 '+edge.edge;svg.append(label);}
+      const polygon=document.createElementNS(ns,'polygon');polygon.setAttribute('points',pts.map(p=>p.x+','+p.y).join(' '));polygon.setAttribute('fill','#f2f1ef');polygon.setAttribute('stroke','#635f5a');polygon.setAttribute('stroke-width','0.7');svg.append(polygon);
+      for(const edge of insight.frontages||[]){const line=document.createElementNS(ns,'line');for(const [k,v] of Object.entries({x1:edge.a.x,y1:edge.a.y,x2:edge.b.x,y2:edge.b.y,stroke:'#a83720','stroke-width':1.5}))line.setAttribute(k,v);svg.append(line);const label=document.createElementNS(ns,'text');label.setAttribute('x',(edge.a.x+edge.b.x)/2);label.setAttribute('y',(edge.a.y+edge.b.y)/2-2);label.setAttribute('font-size','3');label.textContent='변 '+edge.edge;svg.append(label);}
       panel.append(svg);
       for(const edge of insight.frontages||[])panel.append(element('p',`변 ${edge.edge} · 경계 변 전체 길이 ${edge.length}m (접도 길이 미확정) · 지도 도로 표현 폭 ${edge.roadWidth}m · 법정 접도·후퇴 미판정`));
-      panel.append(element('p','주황색은 지도 도로와 인접한 것으로 추정한 대지 변입니다. 도로 폭은 도로 등급별 지도 표현값이며, 표시된 변 전체 길이는 실제 접도 길이와 다를 수 있습니다. 이 그림은 확정 건축선이 아닙니다. 실제 지정 도로 경계와 별도 지정 건축선이 확보되면 후퇴 위치를 보정해야 합니다.','siteNote'));box.append(panel);
+      panel.append(element('p','붉은 선은 지도 도로와 인접한 것으로 추정한 대지 변입니다. 도로 폭은 도로 등급별 지도 표현값이며, 표시된 변 전체 길이는 실제 접도 길이와 다를 수 있습니다. 이 그림은 확정 건축선이 아닙니다. 실제 지정 도로 경계와 별도 지정 건축선이 확보되면 후퇴 위치를 보정해야 합니다.','siteNote'));box.append(panel);
     }
     if(insight.error)box.append(element('p','주변 정보 조회: '+insight.error,'siteNote'));
     const controls=data.controls||{};
@@ -627,6 +627,6 @@ const siteWorkspace=(()=>{
       delete project.site;stopDraw();commit();fit();message("대지 배경을 제거했습니다.");
     };
   }
-  return {install,update,paintBackground,paintOutline,pickOutline,setOutline,readDwg,credit};
+  return {install,update,fitSite,paintBackground,paintOutline,pickOutline,setOutline,readDwg,credit};
 })();
 

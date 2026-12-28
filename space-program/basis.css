@@ -1,48 +1,48 @@
 #basisDialog{width:min(860px,calc(100% - 24px));max-height:min(90dvh,900px);padding:0;overflow:hidden}
-.basisHead,.basisActions{padding:16px 20px;background:#fafcf9}
+.basisHead,.basisActions{padding:16px 20px;background:#fbfbfa}
 .basisHead{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;border-bottom:1px solid var(--line)}
-.basisHead h2{font-size:19px;margin:0 0 5px}
-.basisHead p,.basisMuted{color:var(--muted);margin:0;font-size:12px;line-height:1.55}
+.basisHead h2{font-size: 19px;margin:0 0 5px}
+.basisHead p,.basisMuted{color:var(--muted);margin:0;font-size: 12px;line-height:1.55}
 .basisBody{max-height:calc(min(90dvh,900px) - 150px);padding:15px 20px;overflow:auto;overscroll-behavior:contain}
-#basisForm{display:grid;gap:10px;padding:11px;background:#f0f5ee;border:1px solid var(--line);border-radius:8px}
+#basisForm{display:grid;gap:10px;padding:11px;background:#f4f3f0;border:1px solid var(--line);border-radius:0}
 #basisForm label{display:flex;align-items:center;justify-content:space-between;gap:8px}
-#basisForm select,#basisForm input{font:inherit;color:inherit;border:1px solid var(--line);background:white;border-radius:6px;padding:5px;min-height:30px}
+#basisForm select,#basisForm input{font:inherit;color:inherit;border:1px solid var(--line);background:white;border-radius:0;padding:5px;min-height:30px}
 #basisType{min-width:140px}
 #basisParameters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 18px}
 .basisInput{display:inline-flex;align-items:center;gap:5px}
 .basisInput input,.basisInput select{width:75px;text-align:right}
 .basisInput small{min-width:21px}
 .basisSection,.basisRoom{border-top:1px solid var(--line);margin-top:13px;padding-top:12px;line-height:1.55}
-.basisSection h3,.basisRoom h3{font-size:14px;margin:0 0 6px}
-.basisSection>summary{font-weight:700;font-size:14px;margin-bottom:6px}
+.basisSection h3,.basisRoom h3{font-size: 14px;margin:0 0 6px}
+.basisSection>summary{font-weight:700;font-size: 14px;margin-bottom:6px}
 .basisSection p,.basisRoom p{margin:4px 0}
-.basisRoom,.basisStandard{background:#f1f6f0;border:1px solid #d5e3d9;border-radius:8px;padding:11px}
+.basisRoom,.basisStandard{background:#f5f4f1;border:1px solid #dfdeda;border-radius:0;padding:11px}
 .basisTotals{margin:7px 0 0;display:flex;gap:6px;flex-wrap:wrap}
-.basisTotals div{border:1px solid var(--line);border-radius:7px;background:#fafcf9;padding:7px 10px}
-.basisTotals dt{font-size:11px;color:var(--muted)}
+.basisTotals div{border:1px solid var(--line);border-radius:0;background:#fbfbfa;padding:7px 10px}
+.basisTotals dt{font-size: 12px;color:var(--muted)}
 .basisTotals dd{margin:2px 0 0;font-weight:700;font-variant-numeric:tabular-nums}
-.basisList,.basisRules{padding-left:20px;margin:4px 0 0;font-size:12px}
+.basisList,.basisRules{padding-left:20px;margin:4px 0 0;font-size: 12px}
 .basisRules li{margin:4px 0}
 .basisRules small{display:block}
 .basisSources{padding:0;margin:6px 0 0;list-style:none;display:grid;gap:4px}
-.basisSources li{display:flex;flex-wrap:wrap;align-items:baseline;gap:5px;font-size:11px}
+.basisSources li{display:flex;flex-wrap:wrap;align-items:baseline;gap:5px;font-size: 12px}
 .basisSources a{color:var(--accent);text-underline-offset:2px}
-.basisTag{border:1px solid #d7e5da;border-radius:4px;padding:1px 4px;color:var(--accent);background:#edf4ed;font-size:10px}
-.basisPlanRow{border-radius:6px;border:1px solid var(--line);padding:5px 9px;margin:4px 0;background:#fafcf9}
-.basisPlanRow summary b{float:right;font-size:11px;font-variant-numeric:tabular-nums;margin-left:8px}
-.basisPlanRow summary{font-size:12px;display:list-item}
-.basisPlanRow p{font-size:11px}
-.basisGroup h4{margin:11px 0 2px;font-size:12px;color:var(--accent)}
-.basisOverride{font-size:11px;color:#7d4f24}
+.basisTag{border:1px solid #e1e0dc;border-radius:0;padding:1px 4px;color:var(--accent);background:#f2f1ef;font-size: 11px}
+.basisPlanRow{border-radius:0;border:1px solid var(--line);padding:5px 9px;margin:4px 0;background:#fbfbfa}
+.basisPlanRow summary b{float:right;font-size: 12px;font-variant-numeric:tabular-nums;margin-left:8px}
+.basisPlanRow summary{font-size: 12px;display:list-item}
+.basisPlanRow p{font-size: 12px}
+.basisGroup h4{margin:11px 0 2px;font-size: 12px;color:var(--accent)}
+.basisOverride{font-size: 12px;color:#7d4f24}
 .basisActions{border-top:1px solid var(--line);padding-block:10px}
-.basisActions p{font-size:11px;color:var(--accent);margin:0 0 5px}
+.basisActions p{font-size: 12px;color:var(--accent);margin:0 0 5px}
 .basisActions p:empty{display:none}
 .basisActions>div{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:5px}
-.basisSelection{font-size:11px;white-space:normal}
+.basisSelection{font-size: 12px;white-space:normal}
 @media(max-width:700px){
   .basisHead,.basisBody,.basisActions{padding-inline:10px}
   .basisBody{max-height:calc(90dvh - 183px)}
   #basisParameters{grid-template-columns:1fr}
-  .basisActions button{font-size:10px;padding-inline:6px}
+  .basisActions button{font-size: 11px;padding-inline:6px}
 }
 

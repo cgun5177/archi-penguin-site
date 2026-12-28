@@ -6,23 +6,26 @@
 <title>공간 프로그램 도구 | ARCHI PENGUIN</title>
 <meta name="description" content="실 목록과 면적으로 공간을 배치하고 개략 평면도와 필지 법규를 확인하는 도구입니다. 가입 없이 브라우저에서 쓸 수 있습니다.">
 <link rel="canonical" href="https://archi-penguin.com/space-program/">
-<link rel="stylesheet" href="style.css?v=my70u9en">
-<link rel="stylesheet" href="basis.css?v=my70u9en">
-<link rel="stylesheet" href="site.css?v=my70u9en">
-<link rel="stylesheet" href="public.css?v=my70u9en">
-<script src="browser-api.js?v=my70u9en" defer></script>
-<script src="program-basis.js?v=my70u9en" defer></script>
-<script src="site-geometry.js?v=my70u9en" defer></script>
-<script src="site-workspace.js?v=my70u9en" defer></script>
-<script src="vendor/clipper.js?v=my70u9en" defer></script>
-<script src="floor-plan.js?v=my70u9en" defer></script>
-<script src="cad-line-style.js?v=my70u9en" defer></script>
-<script src="site-parcels.js?v=my70u9en" defer></script>
-<script src="app.js?v=my70u9en" defer></script>
+<link rel="stylesheet" href="style.css?v=my72f902">
+<link rel="stylesheet" href="basis.css?v=my72f902">
+<link rel="stylesheet" href="site.css?v=my72f902">
+<link rel="stylesheet" href="brand.css?v=my72f902">
+<link rel="stylesheet" href="theme.css?v=my72f902">
+<link rel="icon" href="../img/mark.png">
+<meta name="theme-color" content="#151515">
+<script src="browser-api.js?v=my72f902" defer></script>
+<script src="program-basis.js?v=my72f902" defer></script>
+<script src="site-geometry.js?v=my72f902" defer></script>
+<script src="site-workspace.js?v=my72f902" defer></script>
+<script src="vendor/clipper.js?v=my72f902" defer></script>
+<script src="floor-plan.js?v=my72f902" defer></script>
+<script src="cad-line-style.js?v=my72f902" defer></script>
+<script src="site-parcels.js?v=my72f902" defer></script>
+<script src="app.js?v=my72f902" defer></script>
 </head>
 <body>
+<div class="ap-bar"><a class="ap-home" href="../"><i aria-hidden="true"></i>Archi Penguin</a><span class="ap-rule" aria-hidden="true"></span><nav aria-label="도구"><a href="../site-analysis/">대지분석</a><a href="./" aria-current="page">공간 프로그램</a></nav></div>
 <header>
-  <div class="brand"><a href="../">← ARCHI PENGUIN</a> <span>공간 프로그램</span></div>
   <div class="project"><input id="title" aria-label="프로젝트 이름"><small id="counts"></small></div>
   <div class="files">
     <button id="openSite" class="site-open">대지 불러오기</button>
@@ -105,7 +108,7 @@
     <details class="guide"><summary>엑셀 파일 형식</summary><p>첫 시트에 <b>구분, 실명, 단위면적, 수량</b> 열을 넣으세요. 폭(m) 열은 선택입니다. XLSX 또는 UTF-8 CSV를 사용할 수 있습니다.</p><button id="template">CSV 양식 받기</button></details>
   </aside>
 </main>
-<footer class="publicNote">작업 내용은 이 브라우저에만 저장됩니다. 다른 기기로 옮기려면 ‘저장’으로 파일을 받아 두세요. · 자료 © OpenStreetMap contributors · OpenMapTiles · OpenFreeMap · 브이월드 · 토지이음 · <a href="../site-analysis/">대지분석 도구</a> · <a href="licenses.txt">오픈소스 고지</a></footer>
+<footer class="publicNote">작업 내용은 이 브라우저에만 저장됩니다. 다른 기기로 옮기려면 ‘저장’으로 파일을 받아 두세요. · 자료 © OpenStreetMap contributors · OpenMapTiles · OpenFreeMap · 브이월드 · 토지이음 · <a href="licenses.txt">오픈소스 고지</a></footer>
 <dialog id="typeDialog" aria-labelledby="typeTitle">
   <form id="typeForm">
     <h2 id="typeTitle">실 항목 추가</h2>
