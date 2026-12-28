@@ -108,6 +108,16 @@ section.block .wrap { display: grid; grid-template-columns: 220px minmax(0, 1fr)
 .post.text::before { display: none; }
 .post.text p { margin: 10px 0 0; font-size: 13px; color: rgba(255,255,255,.7); }
 
+/* Site tool */
+.tool { margin-top: 40px; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 32px; border-top: 1px solid var(--ink); padding-top: 28px; }
+.tool figure { margin: 0; }
+.tool img { display: block; width: 100%; height: auto; border: 1px solid var(--line); background: #f3f5f0; }
+.tool figcaption { margin-top: 8px; font-size: 12px; color: var(--stone); }
+.tool .rules li:first-child { padding-top: 0; }
+.tool .rules li:first-child::before { top: 10px; }
+.tool .ghost { display: inline-block; margin-top: 22px; }
+.tool-note { margin: 24px 0 0; font-size: 13px; color: var(--stone); }
+
 /* Process */
 .steps { margin: 40px 0 0; padding: 0; list-style: none; counter-reset: s; border-top: 1px solid var(--ink); }
 .steps li { counter-increment: s; display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 16px; padding: 22px 0; border-bottom: 1px solid var(--line); }
@@ -146,7 +156,7 @@ footer p { margin: 0; color: var(--stone); font-size: 13px; }
 @media (max-width: 860px) {
   section.block .wrap { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .label .k { display: inline; margin: 0 0 0 12px; font-size: 32px; }
-  .split, .contact-grid { grid-template-columns: minmax(0, 1fr); }
+  .split, .contact-grid, .tool { grid-template-columns: minmax(0, 1fr); }
   .contact-grid > div + div { border-left: 0; padding-left: 0; }
 }
 @media (max-width: 640px) {
@@ -169,6 +179,7 @@ footer p { margin: 0; color: var(--stone); font-size: 13px; }
       <nav aria-label="페이지 메뉴">
         <a href="#about">About</a>
         <a href="#archive">Archive</a>
+        <a href="#site-tool">Site Tool</a>
         <a href="#feature">For Studios</a>
         <a href="#contact">Contact</a>
       </nav>
@@ -223,11 +234,12 @@ footer p { margin: 0; color: var(--stone); font-size: 13px; }
 
   <section class="block" id="archive">
     <div class="wrap">
-      <div class="label caps">Archive<span class="k">14</span></div>
+      <div class="label caps">Archive<span class="k">15</span></div>
       <div>
         <h2>지금까지 올린 <b>PROJECT · SPACE · CHECK · INFO</b></h2>
         <p class="intro">실제 프로젝트는 업체의 확인을 거쳐 공개하고, INFO는 인테리어를 준비하는 사람이 상담 전에 저장해 두고 하나씩 확인할 수 있도록 만들었습니다. 전체 카드는 인스타그램에서 볼 수 있습니다.</p>
         <div class="archive">
+          <a class="post text" href="https://www.instagram.com/p/DhPz5kSn3ZR/" target="_blank" rel="noopener"><span class="tag">CHECK 09 · 땅 사기 전에</span><h3>좁은 골목 안 낡은 집, 새로 지을 수 있을까?</h3><p>건축법이 말하는 도로와 대지 · 자료 국가법령정보센터, 국토교통부 토지이음</p></a>
           <a class="post text" href="https://www.instagram.com/p/DhKgXlZn0z0/" target="_blank" rel="noopener"><span class="tag">PROJECT 03 · 조앤파트너스 건축사사무소</span><h3>삼거리 코너의 삼각형 땅에 지은 건물, TRINITY</h3><p>논현동 근린생활시설 · 지하 1층·지상 4층</p></a>
           <a class="post text" href="https://www.instagram.com/p/DgemTMxH61P/" target="_blank" rel="noopener"><span class="tag">SPACE 03 · 도면 읽기 전에</span><h3>건축법에서 '거실'은 리빙룸이 아닙니다</h3><p>알고 보면 뜻이 다른 건축 단어 6개 · 자료 국가법령정보센터</p></a>
           <a class="post text" href="https://www.instagram.com/p/DgZWchFn1j8/" target="_blank" rel="noopener"><span class="tag">CHECK 08 · 리모델링 전에</span><h3>벽 하나 트는데 허가가 필요하다고요?</h3><p>대수선에 해당하는 공사 8가지 · 자료 국가법령정보센터</p></a>
@@ -243,6 +255,32 @@ footer p { margin: 0; color: var(--stone); font-size: 13px; }
           <a class="post" style="background-image:url('img/info03.jpg')" href="https://www.instagram.com/p/DeYy-3OH-O_/" target="_blank" rel="noopener"><span class="tag">INFO 03 · WHY</span><h3>같은 평수인데 견적이 다른 이유</h3></a>
           <a class="post" style="background-image:url('img/info04.jpg')" href="https://www.instagram.com/p/DeeT4PJH7eL/" target="_blank" rel="noopener"><span class="tag">INFO 04 · PROCESS</span><h3>인테리어 공사는 어떤 순서로 진행될까?</h3></a>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="site-tool">
+    <div class="wrap">
+      <div class="label caps">Site Tool<span class="k">S</span></div>
+      <div>
+        <h2>땅을 고르면 <b>주변을 도면으로 정리합니다.</b></h2>
+        <p class="intro">주소나 지도에서 위치를 정하면 주변 건물, 도로, 지형, 일조, 바람을 도판과 3D 모델로 볼 수 있는 대지분석 도구입니다. 가입 없이 브라우저에서 바로 쓸 수 있습니다.</p>
+        <div class="tool">
+          <figure>
+            <a href="site-analysis/" aria-label="대지분석 도구 열기"><img src="img/site-analysis.png" width="594" height="325" loading="lazy" alt="서울시청 반경 600m의 지형과 건물을 세운 3D 분석 화면"></a>
+            <figcaption>서울시청 반경 600m 예시 · 자료 © OpenStreetMap contributors · OpenMapTiles · OpenFreeMap / Mapzen Terrain Tiles</figcaption>
+          </figure>
+          <div>
+            <ul class="rules">
+              <li>건물 윤곽·높이·밀도, 도로·도보권, 지형·경사 도판</li>
+              <li>일조·그림자, 바람, 체감온도 간이 분석</li>
+              <li>3D 매스와 단면, 주변 지도</li>
+              <li>PDF 보고서, PNG·SVG, 3DM·DXF·DAE 파일 저장</li>
+            </ul>
+            <a class="ghost" href="site-analysis/">대지분석 도구 열기 →</a>
+          </div>
+        </div>
+        <p class="tool-note">공개 지도 자료로 계산한 추정값이라 참고용입니다. 용도지역과 실제 건축 가능 여부는 토지이음과 허가권자에게 확인해 주세요. 화면이 넓은 PC에서 쓰기 편합니다.</p>
       </div>
     </div>
   </section>
