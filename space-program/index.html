@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>공간 프로그램 도구 | ARCHI PENGUIN</title>
+<meta name="description" content="실 목록과 면적으로 공간을 배치하고 개략 평면도와 필지 법규를 확인하는 도구입니다. 가입 없이 브라우저에서 쓸 수 있습니다.">
+<link rel="canonical" href="https://archi-penguin.com/space-program/">
+<link rel="stylesheet" href="style.css?v=my70u9en">
+<link rel="stylesheet" href="basis.css?v=my70u9en">
+<link rel="stylesheet" href="site.css?v=my70u9en">
+<link rel="stylesheet" href="public.css?v=my70u9en">
+<script src="browser-api.js?v=my70u9en" defer></script>
+<script src="program-basis.js?v=my70u9en" defer></script>
+<script src="site-geometry.js?v=my70u9en" defer></script>
+<script src="site-workspace.js?v=my70u9en" defer></script>
+<script src="vendor/clipper.js?v=my70u9en" defer></script>
+<script src="floor-plan.js?v=my70u9en" defer></script>
+<script src="cad-line-style.js?v=my70u9en" defer></script>
+<script src="site-parcels.js?v=my70u9en" defer></script>
+<script src="app.js?v=my70u9en" defer></script>
+</head>
+<body>
+<header>
+  <div class="brand"><a href="../">← ARCHI PENGUIN</a> <span>공간 프로그램</span></div>
+  <div class="project"><input id="title" aria-label="프로젝트 이름"><small id="counts"></small></div>
+  <div class="files">
+    <button id="openSite" class="site-open">대지 불러오기</button>
+    <button id="openRegulations">필지 법규</button>
+    <button id="openBasis">설계 근거</button>
+    <button id="open">프로젝트 열기</button><button id="save">저장</button>
+    <button id="dxf">DXF</button><button id="png" class="primary">PNG 내보내기</button>
+  </div>
+</header>
+<main>
+  <aside class="library">
+    <div class="libraryHead"><h1>공간 프로그램</h1><button id="import">엑셀 불러오기</button></div>
+    <button id="addType" class="addType">＋ 실 항목 추가</button>
+    <input id="search" type="search" placeholder="실 이름 또는 구분 검색" aria-label="공간 검색">
+    <div id="catalog"></div>
+    <footer id="inventory"></footer>
+    <section class="presets"><h2>새 프로젝트</h2><select id="preset" aria-label="프로젝트 예제"><option value="school">학교</option><option value="culture">문화시설</option><option value="housing">공동주택</option><option value="office">업무시설</option><option value="blank">빈 프로젝트</option></select><button id="reset">시작</button></section>
+    <section class="intendedUse">
+      <h2>계획 용도</h2>
+      <label for="intendedUse">검토할 건축물 용도</label>
+      <input id="intendedUse" list="intendedUseOptions" placeholder="예: 제1종 근린생활시설">
+      <datalist id="intendedUseOptions">
+        <option value="단독주택"><option value="공동주택"><option value="제1종 근린생활시설">
+        <option value="제2종 근린생활시설"><option value="문화 및 집회시설"><option value="교육연구시설">
+        <option value="업무시설"><option value="판매시설"><option value="숙박시설"><option value="공장">
+      </datalist>
+      <small>프로젝트를 시작한 뒤 정할 수 있으며, 필지 법규 검토에 함께 사용합니다.</small>
+    </section>
+  </aside>
+  <section class="studio" aria-label="배치 작업실">
+    <div class="toolbar">
+      <button id="select">↖ 선택</button><button id="drawRoom">□ 실 상자 그리기</button><button id="drawPolygonRoom">◇ 다각형 실 그리기</button><button id="draw">◇ 공용면적 그리기</button>
+      <button id="closeShape" hidden>도형 닫기</button><button id="cancel" hidden>취소</button>
+      <span class="divider"></span><button id="group">그룹 만들기</button><button id="ungroup">그룹 해제</button>
+      <button id="rotate" title="90° 회전 · 자유 회전은 선택한 실의 원형 손잡이를 드래그">↻ 90° 회전</button><button id="remove">삭제</button>
+      <span class="divider"></span><button id="door">문</button><button id="windowOpening">창</button><button id="resizeOpening">문·창 크기</button><button id="eraseOpening">문·창 지우기</button>
+      <span class="divider"></span><button id="planToggle" title="벽 두께와 개구부를 반영한 개략 평면도 보기">▤ 도면화</button>
+      <small id="status" role="status"></small>
+    </div>
+    <div class="board" id="board">
+      <canvas id="canvas" aria-label="공간 배치 도면" tabindex="0"></canvas>
+      <details class="areas"><summary>배치 면적표 <b id="areaTotal"></b><small id="sharedTotal"></small></summary><div id="areaRows"></div></details>
+      <div class="zoom"><button id="minus" aria-label="축소">−</button><output id="zoom"></output><button id="plus" aria-label="확대">+</button><button id="fit">맞춤</button></div>
+      <div class="siteBadge" id="siteBadge" hidden><strong id="siteBadgeName"></strong><span id="siteBadgeInfo"></span><a id="siteEumLink" target="_blank" rel="noopener noreferrer" hidden>토지이음에서 필지 확인</a></div>
+    </div>
+    <div class="hint">드래그: 이동 · Shift/Alt+드래그: 복사 · Shift+클릭: 추가 선택 · 빈 공간 드래그: 범위 선택 · □ 크기 조절 · ↻ 회전 · 우클릭 드래그: 화면 이동 · 휠: 확대/축소</div>
+  </section>
+  <aside class="inspector">
+    <section id="siteControls" class="site-controls" hidden>
+      <h2>대지 배경</h2><p id="siteInfo"></p>
+      <button id="addParcel" type="button">＋ 필지 추가</button>
+      <div id="parcelList" class="parcelList"></div>
+      <div class="site-tools"><button id="fitSite">대지 맞춤</button><button id="chooseOutline">닫힌 경계 선택</button>
+        <button id="drawSiteOutline">경계 직접 그리기</button><button id="clearSiteOutline">경계 해제</button></div>
+      <label>배경 보기 <input id="siteVisible" type="checkbox" checked></label>
+      <details id="siteLayerPanel"><summary>레이어 표시</summary><div id="siteLayerList"></div></details>
+      <button id="removeSite" class="site-remove">대지 배경 제거</button>
+    </section>
+    <h2>배치 설정</h2>
+    <label>기본 실 폭 <span><input id="width" type="number" min="0.1" step="0.1" value="7"> m</span></label>
+    <label>보조 그리드 <span><input id="grid" type="number" min="0.1" step="0.1" value="1"> m</span></label>
+    <label>주 그리드 배수 <span><input id="major" type="number" min="2" step="1" value="5"></span></label>
+    <label>그리드 표시 <input id="showGrid" type="checkbox" checked></label>
+    <label>그리드 스냅 <input id="snap" type="checkbox" checked></label>
+    <label>객체 스냅 <input id="objectSnap" type="checkbox" checked></label>
+    <label>공용면적 직각 그리기 <input id="ortho" type="checkbox" checked></label>
+    <section class="planControls">
+      <h2>개략 도면화</h2>
+      <label>벽체 도면 보기 <input id="planMode" type="checkbox"></label>
+      <label>벽 두께 <span><input id="wallThickness" type="number" min="30" max="1200" step="1" value="200"> mm</span></label>
+      <label>벽체 채움 <input id="planFill" type="checkbox" checked></label>
+      <label>실명·면적 (화면·PNG) <input id="planLabels" type="checkbox" checked></label>
+      <label>공용면적 경계도 벽체로 <input id="planShared" type="checkbox" checked></label>
+      <label>대지 배경 표시 <input id="planBackground" type="checkbox"></label>
+      <p>대지 경계선은 배경 설정과 관계없이 이점쇄선으로 항상 표시합니다.</p>
+      <p>상자 경계 = 벽 중심선 · 기본 200mm. 맞닿은 벽은 합치며 문·창은 개구부로 뚫습니다. 도면 보기를 켜면 PNG·DXF에도 적용됩니다. 공간이 겹치면 내부 벽도 생성됩니다.</p>
+      <p id="floorPlanStatus" role="status"></p>
+    </section>
+    <section class="selection"><h2>선택 정보</h2><div id="selected"></div></section>
+    <details class="guide"><summary>엑셀 파일 형식</summary><p>첫 시트에 <b>구분, 실명, 단위면적, 수량</b> 열을 넣으세요. 폭(m) 열은 선택입니다. XLSX 또는 UTF-8 CSV를 사용할 수 있습니다.</p><button id="template">CSV 양식 받기</button></details>
+  </aside>
+</main>
+<footer class="publicNote">작업 내용은 이 브라우저에만 저장됩니다. 다른 기기로 옮기려면 ‘저장’으로 파일을 받아 두세요. · 자료 © OpenStreetMap contributors · OpenMapTiles · OpenFreeMap · 브이월드 · 토지이음 · <a href="../site-analysis/">대지분석 도구</a> · <a href="licenses.txt">오픈소스 고지</a></footer>
+<dialog id="typeDialog" aria-labelledby="typeTitle">
+  <form id="typeForm">
+    <h2 id="typeTitle">실 항목 추가</h2>
+    <label>구분 <input id="typeCategory" list="categoryOptions" required maxlength="100"></label>
+    <datalist id="categoryOptions"></datalist>
+    <label>실명 <input id="typeName" required maxlength="100"></label>
+    <label>단위면적 (㎡) <input id="typeArea" type="number" required min=".01" max="100000000" step="any"></label>
+    <label>수량 <input id="typeCount" type="number" required min="1" max="100000" step="1"></label>
+    <label>배치 기본 폭 (m) <input id="typeWidth" type="number" min=".1" max="10000" step="any" placeholder="배치 설정 사용"></label>
+    <p id="typeFeedback" role="status"></p>
+    <div class="dialogActions"><button type="button" id="deleteType">항목 삭제</button><button type="button" id="cancelType">취소</button><button class="primary" type="submit">저장</button></div>
+  </form>
+</dialog>
+<dialog id="openingDialog" aria-labelledby="openingTitle">
+  <form id="openingForm">
+    <h2 id="openingTitle"></h2>
+    <label>폭 (m) <input id="openingWidth" type="number" required step="any"></label>
+    <p id="openingLimit"></p>
+    <div class="dialogActions"><button type="button" id="cancelOpening">취소</button><button type="submit" class="primary">적용</button></div>
+  </form>
+</dialog>
+<dialog id="basisDialog" aria-labelledby="basisTitle">
+  <div class="basisHead"><div><h2 id="basisTitle">프로젝트 설계 근거</h2><p id="basisDescription"></p></div>
+    <button id="closeBasis" type="button" aria-label="설계 근거 닫기">닫기</button></div>
+  <div class="basisBody">
+    <form id="basisForm"><label for="basisType">프로젝트 유형 <select id="basisType"></select></label>
+      <div id="basisParameters"></div></form>
+    <section id="basisRoom" class="basisRoom" hidden></section>
+    <div id="basisResults"></div>
+  </div>
+  <div class="basisActions">
+    <p id="basisMessage" role="status"></p>
+    <div><button id="connectBasis" type="button">현재 프로젝트에 근거 연결</button>
+      <button id="appendBasis" type="button">누락 실 추가</button>
+      <button id="startBasis" type="button" class="primary">이 조건으로 새 프로젝트</button></div>
+  </div>
+</dialog>
+<dialog id="regulationsDialog" aria-labelledby="regulationsTitle">
+  <div class="siteHeader"><h2 id="regulationsTitle">필지 법규</h2><button type="button" id="closeRegulations">닫기</button></div>
+  <form id="regulationsForm">
+    <label for="regulationsQuery">도로명·지번 주소 또는 필지 고유번호(PNU)</label>
+    <div class="siteSearchRow"><input id="regulationsQuery" type="search" maxlength="180" required><button class="primary" type="submit">조회</button></div>
+  </form>
+  <p class="siteNote">토지이음과 브이월드에서 조회한 참고 자료입니다. 건축 가능 여부는 토지이음 원문과 허가권자에게 확인해 주세요.</p>
+  <p id="regulationsStatus" role="status" class="siteStatus"></p>
+  <div id="regulationsCandidates"></div>
+  <div id="regulationsResults"></div>
+</dialog>
+<dialog id="siteDialog" aria-labelledby="siteDialogTitle">
+  <div class="siteHeader"><h2 id="siteDialogTitle">대지 불러오기</h2><button type="button" id="closeSite">닫기</button></div>
+  <div class="siteTabs" role="group" aria-label="대지 불러오기 방식">
+    <button type="button" id="siteAddressTab" aria-pressed="true">주소 검색</button><button type="button" id="siteDwgTab" aria-pressed="false">DXF 파일</button>
+  </div>
+  <section id="siteAddressPanel">
+    <form id="siteSearchForm">
+      <label>불러오기 방식 <select id="siteLoadMode"><option value="replace">새 대지로 불러오기</option><option value="append">현재 대지에 필지 추가</option></select></label>
+      <label for="siteQuery">대지 주소 또는 위도, 경도</label>
+      <div class="siteSearchRow"><input id="siteQuery" type="search" maxlength="180" required placeholder="예: 서울특별시 중구 세종대로 110"><button id="siteSearchButton" type="submit" class="primary">필지 검색</button><button id="sitePointButton" type="submit">위치 점 검색</button></div>
+      <label class="siteRadiusRow">중심에서 표시 범위 <select id="siteRadius">
+        <option value="100">±100m</option><option value="200" selected>±200m</option><option value="350">±350m</option><option value="600">±600m</option>
+      </select></label>
+    </form>
+    <p class="siteNote">주소를 선택하면 브이월드 지적 경계를 불러옵니다. 여러 필지를 쓰려면 첫 필지를 불러온 뒤 ‘현재 대지에 필지 추가’를 선택하고 인접 필지를 검색하세요. 실제 지적 합병이 아닌 설계용 통합 경계입니다. 위도·경도를 직접 입력하면 주변 지도가 열립니다.</p>
+    <div id="siteResults"></div>
+  </section>
+  <section id="siteDwgPanel" hidden>
+    <div id="dwgDrop" class="siteDrop"><label for="siteDwgFile">DXF 파일 선택 또는 드래그</label><input id="siteDwgFile" type="file" accept=".dxf"></div>
+    <p class="siteNote">텍스트(ASCII) DXF, 최대 25MB. 파일은 서버로 보내지 않고 이 브라우저 안에서만 읽습니다. DWG는 CAD에서 DXF로 저장해 주세요. 모델 공간을 2D로 읽고, 도면 단위를 확인한 뒤 적용합니다.</p>
+    <div id="dwgReady" hidden>
+      <p id="dwgSummary"></p><label>원본 도면 단위 <select id="siteDwgUnit"></select></label>
+      <button type="button" id="applyDwg" class="primary">이 도면을 대지로 사용</button>
+    </div>
+  </section>
+  <p id="siteStatus" class="siteStatus" role="status"></p>
+</dialog>
+<input id="projectFile" type="file" accept=".json" hidden>
+<input id="catalogFile" type="file" accept=".xlsx,.csv" hidden>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+

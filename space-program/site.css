@@ -1,0 +1,91 @@
+.site-open{color:var(--accent);border-color:#afcbbf;font-weight:700}
+#siteDialog{width:min(530px,calc(100% - 24px));max-height:90dvh;overflow:auto}
+.siteHeader{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.siteHeader h2{font-size:19px;margin:0}.siteTabs{display:flex;gap:5px;margin-bottom:16px}
+.siteTabs button[aria-pressed=true]{background:#e3efe7;color:#245c50;border-color:#9bbfaa;font-weight:700}
+#siteSearchForm label,#dwgReady label{display:block;font-weight:600}
+.siteSearchRow,.siteRadiusRow{display:flex!important;gap:6px;align-items:center}
+.siteSearchRow{margin:6px 0 10px}.siteSearchRow input{flex:1;width:0}
+#siteDialog select{font:inherit;color:inherit;background:white;border:1px solid var(--line);border-radius:6px;padding:5px}
+.siteNote,.siteStatus,.site-controls p{line-height:1.5;font-size:11px;color:var(--muted)}
+.siteStatus{margin:10px 0 0;min-height:1.4em;color:#315f50}
+.siteResult{display:block;width:100%;text-align:left;white-space:normal;margin:5px 0}
+.siteResult strong,.siteResult small{display:block;line-height:1.4}
+.siteDrop{display:grid;gap:7px;border:1px dashed #94b6a3;border-radius:8px;background:#f2f7f2;padding:13px}
+.siteDrop label{font-weight:700}.siteDrop input{max-width:100%}
+#dwgReady{display:grid;gap:8px}#dwgReady p{margin:0;font-size:12px;overflow-wrap:anywhere}
+#dwgReady button{justify-self:start}
+.site-controls{padding:0 0 12px;margin:0 0 13px;border-bottom:1px solid var(--line)}
+.site-controls h2{margin-bottom:5px}.site-controls p{overflow-wrap:anywhere;margin:0 0 8px}
+.site-tools{display:flex;gap:4px;flex-wrap:wrap}
+.site-tools button,.site-remove{white-space:normal;font-size:10px;padding:5px}
+.site-remove{margin-top:7px;color:#854b3b}
+#siteLayerPanel{font-size:11px}#siteLayerList{max-height:140px;overflow:auto}
+#siteLayerList label{padding-right:4px;font-size:10px;overflow-wrap:anywhere}
+.siteBadge{position:absolute;bottom:12px;right:12px;display:grid;gap:3px;max-width:calc(100% - 144px);background:#fafff9ec;border:1px solid #c4d6c8;border-radius:7px;
+padding:6px 8px;font-size:10px;color:#3a5b52;pointer-events:none;overflow-wrap:anywhere}
+.siteBadge span{line-height:1.35}
+#regulationsDialog{width:min(690px,calc(100% - 24px));max-height:88dvh;overflow:auto}
+#regulationsDialog{width:min(1100px,calc(100% - 24px))}
+.parcelDashboard{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));border:1px solid #dce5df;border-radius:8px;margin:12px 0;overflow:hidden}
+.parcelDashboard article{display:flex;flex-direction:column;gap:7px;padding:14px;border:1px solid #edf0ed;min-width:0}
+.parcelDashboard small{font-size:11px;color:#607569}.parcelDashboard strong{font-size:20px;color:#173e2d}.parcelDashboard span{font-size:10px;color:#718379;line-height:1.5}
+.parcelFrontage{border:1px solid #dce5df;padding:10px;border-radius:8px}.parcelFrontage svg{width:100%;height:230px}.parcelFrontage p{font-size:12px;line-height:1.5}
+#regulationsDialog h3{font-size:14px;margin:16px 0 7px}
+#regulationsResults .regulationMeta{display:flex;gap:8px 16px;flex-wrap:wrap;font-size:12px;margin:8px 0}
+.regulationZones{margin:0;padding-left:19px;font-size:12px;line-height:1.6}
+.regulationGroup{border:1px solid var(--line);border-radius:6px;margin:6px 0;padding:8px 10px}
+.regulationGroupHead{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:12px;color:#245c50}
+.regulationGroupHead span{font-size:10px;color:var(--muted);white-space:nowrap}
+.regulationOneLine{margin:4px 0 0;font-size:11px;color:#46574c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.regulationGroup .regulationReferences{margin-top:6px}
+.regulationGroup ul{padding-left:18px;margin:8px 0 2px;line-height:1.5;font-size:12px}
+.regulationGroup li+li{margin-top:6px}
+.regulationGroup li span{display:block;color:var(--muted)}
+.regulationSource{display:flex;flex-wrap:wrap;gap:12px;margin:8px 0;font-size:12px}
+.useVerdicts{display:grid;gap:7px}
+.useVerdict{border:1px solid #d5e2d7;border-radius:7px;background:#fbfdfb;padding:9px 11px}
+.useVerdictHead{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px}
+.useStatus{font-size:11px;font-weight:700;border-radius:99px;padding:3px 8px;background:#e4f3e9;color:#176443;white-space:nowrap}
+.useStatus-조건부{background:#fff0d8;color:#925b06}.useStatus-불가{background:#fde3e0;color:#a62c22}.useStatus-결과-확인{background:#ecefed;color:#5b655f}
+.useCategory{display:block;color:var(--muted);font-size:10px;margin:4px 0}
+.useDetail{margin-top:6px;border-top:1px solid #e6ece7;padding-top:5px}
+.useDetail summary{cursor:pointer;color:#426b55;font-size:11px}
+.useDetailContent{display:grid;gap:6px;margin-top:7px}
+.useGround{background:#f2f6f2;border-left:2px solid #6b9677;padding:7px 9px}
+.useGround strong{font-size:11px;color:#304e3b}
+.useGround p{font-size:11px;line-height:1.55;margin:5px 0;color:#394b42;white-space:pre-line}
+.useGround small{font-size:10px;line-height:1.45;color:#68766e}
+.regulationMetrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:8px}
+.regulationMetric{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;padding:12px;border:1px solid #cfded2;border-radius:8px;background:#f4f8f4}
+.regulationMetric small{grid-column:1/-1;font-size:11px;color:#64766a}
+.regulationMetric strong{font-size:16px;color:#214a36}
+.regulationSetback{border:1px solid var(--line);border-radius:8px;padding:1px 10px 10px;margin:8px 0}
+.regulationControlRow{border-top:1px solid #e6ece7;padding:8px 0}
+.regulationControlRow>strong{font-size:12px;color:#304e3b}
+.regulationControlRow>p{font-size:11px;line-height:1.5;color:#526057;margin:4px 0}
+.useSummary{display:flex;flex-wrap:wrap;gap:6px;margin:7px 0}
+.useChooser{border:1px solid var(--line);border-radius:7px;padding:8px 10px}
+.useChooser summary{cursor:pointer;font-weight:700;font-size:12px;color:#245c50}
+.useFacilitySelect{width:100%;min-height:34px;margin:5px 0 8px}
+.regulationReferences{margin-top:8px;border-top:1px solid #e6ece7;padding-top:6px}
+.regulationReferences summary{font-size:11px;color:#68766e;font-weight:500}
+.regulationReferences ul{font-size:11px}
+.regulationReferences a{font-size:10px;color:#557564}
+.siteBadge a{pointer-events:auto}
+.siteBadge[data-boundary] strong{color:#a83720}
+
+
+.regulationLawBody pre{font-size:11px;line-height:1.5;white-space:pre;overflow:auto;background:#fff;padding:8px}
+
+.regulationRule{margin:9px 0;padding:10px;background:#f3f7f3;border-left:3px solid #82a38a;border-radius:4px}
+.regulationRule>a,.regulationRule>strong,.regulationRule>small{display:block;margin-bottom:4px;font-size:11px}
+.regulationRule p{font-size:12px;line-height:1.7;white-space:pre-line;margin:6px 0;color:#304a3a;overflow-wrap:anywhere}
+.regulationLawBody summary{font-size:11px;color:#426f57;cursor:pointer;margin-top:6px}
+.regulationLawBody{max-height:420px;overflow:auto}
+.regulationControlRow .regulationWarning,.regulationWarning{color:#9b4a25;font-size:12px;line-height:1.6}
+.regulationControlRow .regulationPending{padding:8px;background:#fff8ea;color:#6c5731;line-height:1.7}
+.regulationControlRow .regulationFact{font-weight:600;color:#25553d}
+.regulationLawBody pre{font-size:11px;line-height:1.5;white-space:pre;overflow:auto;background:#fff;padding:8px}
+
+.parcelList{display:grid;gap:6px;margin:8px 0;font-size:11px}.parcelRow{display:flex;align-items:center;gap:4px;border-bottom:1px solid var(--line);padding:5px 0}.parcelRow span{flex:1;min-width:0;overflow-wrap:anywhere;line-height:1.5}.parcelRow button{font-size:10px;padding:4px}

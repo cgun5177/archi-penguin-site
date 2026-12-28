@@ -1,0 +1,5 @@
+clipper.js: Clipper 6.4.2 / JavaScript translation 6.4.2.2.
+Authors: Angus Johnson, Timo; includes JSBN code by Tom Wu.
+Source: https://www.npmjs.com/package/clipper-lib (6.4.2)
+Boost Software License 1.0: clipper-LICENSE.txt
+Original copyright, license and attribution notices remain in clipper.js.
